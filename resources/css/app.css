@@ -1,0 +1,180 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+
+    /* Stats Cards */
+    .stat-card {
+        @apply bg-white rounded-lg shadow-md p-6 transition-all duration-300 cursor-pointer;
+    }
+
+    .stat-card:hover {
+        @apply shadow-xl transform -translate-y-1;
+    }
+
+    .stat-card.flipped {
+        @apply bg-gradient-to-br from-primary-500 to-primary-700 text-white;
+    }
+
+    .stat-icon {
+        @apply w-12 h-12 rounded-full flex items-center justify-center text-2xl;
+    }
+
+    .stat-value {
+        @apply text-3xl font-bold mt-2;
+    }
+
+    .stat-label {
+        @apply text-sm text-gray-600 mt-1;
+    }
+
+    .stat-card.flipped .stat-label {
+        @apply text-gray-100;
+    }
+
+    /* Chart Container */
+    .chart-container {
+        @apply bg-white rounded-lg shadow-md p-6;
+    }
+
+    .chart-controls {
+        @apply flex gap-2 mb-4;
+    }
+
+    .chart-btn {
+        @apply px-4 py-2 rounded-md text-sm font-medium transition-colors duration-200;
+    }
+
+    .chart-btn.active {
+        @apply bg-primary-600 text-white;
+    }
+
+    .chart-btn:not(.active) {
+        @apply bg-gray-200 text-gray-700 hover:bg-gray-300;
+    }
+}
+
+/* DataTable Controls (DataTables 2.0+) - Global Styles */
+.dt-container {
+    @apply mt-4;
+}
+
+.dt-length {
+    @apply mb-4 text-sm text-gray-600 inline-block mr-4;
+}
+
+.dt-length select.dt-input {
+    @apply ml-2 border-gray-300 rounded-md shadow-sm focus:border-primary-500 focus:ring focus:ring-primary-200 focus:ring-opacity-50 py-1;
+}
+
+.dt-search {
+    @apply mb-4 text-sm text-gray-600 inline-block float-right;
+}
+
+.dt-search input.dt-input {
+    @apply ml-2 border-gray-300 rounded-md shadow-sm focus:border-primary-500 focus:ring focus:ring-primary-200 focus:ring-opacity-50 py-1;
+}
+
+.dt-info {
+    @apply mt-4 text-sm text-gray-600;
+}
+
+.dt-paging {
+    @apply mt-4 flex justify-end gap-1;
+}
+
+.dt-paging .dt-paging-button {
+    @apply px-3 py-1 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 cursor-pointer;
+}
+
+.dt-paging .dt-paging-button.current {
+    @apply bg-primary-600 text-white border-primary-600 hover:bg-primary-700 !important;
+}
+
+.dt-paging .dt-paging-button.disabled {
+    @apply opacity-50 cursor-not-allowed hover:bg-white;
+}
+
+/* Table Styles */
+table.dataTable {
+    @apply w-full border-collapse;
+}
+
+table.dataTable thead th {
+    @apply bg-gray-100 px-4 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider border-b-2 border-gray-200;
+}
+
+table.dataTable tbody td {
+    @apply px-4 py-3 text-sm text-gray-900 border-b border-gray-200;
+}
+
+table.dataTable tbody tr:hover {
+    @apply bg-gray-50;
+}
+
+/* Custom Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes bounceSoft {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes flipCard {
+    0% {
+        transform: rotateY(0deg);
+    }
+
+    100% {
+        transform: rotateY(180deg);
+    }
+}
+
+/* Loading State */
+.loading {
+    @apply opacity-50 pointer-events-none;
+}
+
+.spinner {
+    @apply inline-block w-4 h-4 border-2 border-gray-300 border-t-primary-600 rounded-full animate-spin;
+}
